@@ -413,4 +413,3 @@ document.addEventListener("DOMContentLoaded", function() {
   console.log("SARJANA CARWASH berhasil dimuat.");
 
 });
-```
