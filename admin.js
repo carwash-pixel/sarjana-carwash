@@ -51,10 +51,10 @@ $("login-form").addEventListener("submit", async event => {
   const username = $("admin-username").value.trim();
   const password = $("admin-password").value;
 
-  if (username !== "admin") {
-    showMessage($("login-message"), "Username tidak sesuai.");
-    return;
-  }
+  if (username.toLowerCase() !== "admin") {
+  showMessage($("login-message"), "Username harus admin.");
+  return;
+}
 
   if (
     !ADMIN_EMAIL ||
