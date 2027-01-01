@@ -463,17 +463,17 @@ async function sendOrder(event) {
   };
 
   try {
-    const { data, error } = await db
-      .from("orders")
-      .insert([orderData])
-      .select("id")
-      .single();
+    const orderId = crypto.randomUUID();
 
-    if (error) {
-      throw error;
-    }
+orderData.id = orderId;
 
-    const orderId = data.id;
+const { error } = await db
+  .from("orders")
+  .insert([orderData]);
+
+if (error) {
+  throw error;
+}
 
     const message = createWhatsAppMessage(
       orderData,
