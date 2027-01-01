@@ -56,16 +56,13 @@ $("login-form").addEventListener("submit", async event => {
   return;
 }
 
-  if (
-    !ADMIN_EMAIL ||
-    ADMIN_EMAIL === "sarjanacarwash10@gmail.com"
-  ) {
-    showMessage(
-      $("login-message"),
-      "Email admin belum diisi pada admin.js."
-    );
-    return;
-  }
+  if (!ADMIN_EMAIL || !ADMIN_EMAIL.trim()) {
+  showMessage(
+    $("login-message"),
+    "Email admin belum diisi pada admin.js."
+  );
+  return;
+}
 
   showMessage($("login-message"), "Memeriksa akun...", "#795638");
 
