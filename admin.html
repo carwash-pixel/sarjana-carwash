@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> KASIR - WARDA</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .admin-page {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .admin-box {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    .admin-page input,
+    .admin-page select,
+    .admin-page textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .admin-page button {
+      cursor: pointer;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      margin: 4px;
+    }
+    .admin-login {
+      max-width: 420px;
+      margin: 70px auto;
+    }
+    .admin-table-wrap { overflow-x: auto; }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+    }
+    .admin-table th, .admin-table td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      vertical-align: top;
+    }
+    .admin-table th { background: #f8f3ec; }
+    .admin-hidden { display: none; }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .admin-muted { color: #776f67; font-size: 13px; }
+    .admin-message { margin: 12px 0; }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt, #receipt * { visibility: visible; }
+      #receipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="admin-page">
+    <section id="login-section" class="admin-box admin-login">
+      <h2>SARJANA CARWASH</h2>
+      <h3>Login Admin</h3>
+      <p class="admin-muted">Masuk untuk mengelola layanan dan pesanan.</p>
+
+      <form id="login-form">
+        <label>Username</label>
+        <input id="admin-username" type="text"
+          placeholder="Masukkan username" required>
+
+        <label>Password</label>
+        <input id="admin-password" type="password"
+          placeholder="Masukkan password" required>
+
+        <button class="btn-primary full" type="submit">
+          Login
+        </button>
+      </form>
+      <p id="login-message" class="admin-message"></p>
+      <p><a href="./index.html">Kembali ke halaman utama</a></p>
+    </section>
+
+    <section id="dashboard-section" class="admin-hidden">
+      <div class="admin-box">
+        <h2>Dashboard Admin</h2>
+        <p>Selamat datang di SARJANA CARWASH.</p>
+        <button id="refresh-button">Muat Ulang Data</button>
+        <button id="logout-button">Keluar</button>
+      </div>
+
+      <div class="admin-box">
+        <h3>Ringkasan</h3>
+        <p>Jumlah pesanan: <strong id="order-count">0</strong></p>
+        <p>Total pembayaran pesanan: <strong id="revenue-total">Rp0</strong></p>
+      </div>
+
+      <div class="admin-box">
+        <h3>Daftar Pesanan</h3>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Pesanan</th>
+                <th>Pelanggan</th>
+                <th>Kendaraan</th>
+                <th>Layanan</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Pembayaran</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body">
+              <tr><td colspan="8">Memuat pesanan...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h3>Tambah / Edit Layanan</h3>
+        <form id="menu-form">
+          <input id="menu-id" type="hidden">
+
+          <label>Nama layanan</label>
+          <input id="menu-name" required>
+
+          <label>Kategori</label>
+          <select id="menu-category" required>
+            <option value="motor">Motor</option>
+            <option value="mobil">Mobil</option>
+          </select>
+
+          <label>Deskripsi</label>
+          <textarea id="menu-description"></textarea>
+
+          <label>Harga (angka saja)</label>
+          <input id="menu-price" type="number" min="0" required>
+
+          <label>Gambar / Emoji</label>
+          <input id="menu-image" placeholder="Contoh: 🚗 atau URL gambar">
+
+          <label>
+            <input id="menu-available" type="checkbox" checked
+              style="width:auto;margin-right:6px">
+            Layanan tersedia
+          </label>
+
+          <button class="btn-primary" type="submit">Simpan Layanan</button>
+          <button type="button" id="menu-reset">Kosongkan Form</button>
+        </form>
+      </div>
+
+      <div class="admin-box">
+        <h3>Paket Cuci Kendaraan</h3>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Ketersediaan</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="menu-body">
+              <tr><td colspan="5">Memuat layanan...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <section id="receipt" class="admin-box">
+        <h3>Struk Pesanan</h3>
+        <p>Pilih tombol Cetak pada salah satu pesanan untuk menampilkan struk di sini.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
